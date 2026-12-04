@@ -35,36 +35,36 @@ class CreditCalculatorApp(tk.Tk):
     def __init__(self) -> None:
         super().__init__()
         self.title("Калькулятор кредитования")
-        self.configure(bg="#F0F0F0")
+        self.configure(bg="#FFFFFF")
         self.resizable(False, False)
 
         pad = {"padx": 10, "pady": 6}
-        tk.Label(self, text="Калькулятор кредитования", font=("Segoe UI", 14, "bold"), bg="#F0F0F0").grid(
+        tk.Label(self, text="Калькулятор кредитования", font=("Segoe UI", 14, "bold"), bg="#FFFFFF").grid(
             row=0, column=0, columnspan=2, sticky="w", **pad
         )
 
-        tk.Label(self, text="Сумма кредита, руб.:", bg="#F0F0F0", font=("Segoe UI", 11)).grid(row=1, column=0, sticky="w", **pad)
+        tk.Label(self, text="Сумма кредита, руб.:", bg="#FFFFFF", font=("Segoe UI", 11)).grid(row=1, column=0, sticky="w", **pad)
         self.amount_var = tk.StringVar()
         tk.Entry(self, textvariable=self.amount_var, width=28, font=("Segoe UI", 11)).grid(row=1, column=1, **pad)
 
-        tk.Label(self, text="Срок, мес.:", bg="#F0F0F0", font=("Segoe UI", 11)).grid(row=2, column=0, sticky="w", **pad)
+        tk.Label(self, text="Срок, мес.:", bg="#FFFFFF", font=("Segoe UI", 11)).grid(row=2, column=0, sticky="w", **pad)
         self.term_var = tk.StringVar()
         tk.Entry(self, textvariable=self.term_var, width=28, font=("Segoe UI", 11)).grid(row=2, column=1, **pad)
 
-        tk.Label(self, text="Ставка, % годовых:", bg="#F0F0F0", font=("Segoe UI", 11)).grid(row=3, column=0, sticky="w", **pad)
+        tk.Label(self, text="Ставка, % годовых:", bg="#FFFFFF", font=("Segoe UI", 11)).grid(row=3, column=0, sticky="w", **pad)
         self.rate_var = tk.StringVar()
         tk.Entry(self, textvariable=self.rate_var, width=28, font=("Segoe UI", 11)).grid(row=3, column=1, **pad)
 
-        tk.Label(self, text="Тип платежа:", bg="#F0F0F0", font=("Segoe UI", 11)).grid(row=4, column=0, sticky="w", **pad)
+        tk.Label(self, text="Тип платежа:", bg="#FFFFFF", font=("Segoe UI", 11)).grid(row=4, column=0, sticky="w", **pad)
         self.mode_var = tk.StringVar(value="annuity")
-        modes = tk.Frame(self, bg="#F0F0F0")
+        modes = tk.Frame(self, bg="#FFFFFF")
         modes.grid(row=4, column=1, sticky="w", **pad)
-        tk.Radiobutton(modes, text="Аннуитетный", variable=self.mode_var, value="annuity", bg="#F0F0F0").pack(side="left")
-        tk.Radiobutton(modes, text="Дифференцированный", variable=self.mode_var, value="diff", bg="#F0F0F0").pack(side="left")
+        tk.Radiobutton(modes, text="Аннуитетный", variable=self.mode_var, value="annuity", bg="#FFFFFF").pack(side="left")
+        tk.Radiobutton(modes, text="Дифференцированный", variable=self.mode_var, value="diff", bg="#FFFFFF").pack(side="left")
 
-        buttons = tk.Frame(self, bg="#F0F0F0")
+        buttons = tk.Frame(self, bg="#FFFFFF")
         buttons.grid(row=5, column=0, columnspan=2, **pad)
-        tk.Button(buttons, text="Рассчитать", command=self.calculate, bg="#2B6CB0", fg="white", width=12).pack(side="left", padx=4)
+        tk.Button(buttons, text="Рассчитать", command=self.calculate, bg="#000000", fg="white", width=12).pack(side="left", padx=4)
         tk.Button(buttons, text="Очистить", command=self.clear, width=12).pack(side="left", padx=4)
         tk.Button(buttons, text="Справка", command=self.help, width=12).pack(side="left", padx=4)
 
@@ -72,13 +72,13 @@ class CreditCalculatorApp(tk.Tk):
         self.result_total = tk.StringVar(value="—")
         self.result_overpay = tk.StringVar(value="—")
 
-        tk.Label(self, text="Результаты:", font=("Segoe UI", 12, "bold"), bg="#F0F0F0").grid(row=6, column=0, columnspan=2, sticky="w", **pad)
-        tk.Label(self, text="Ежемесячный платёж:", bg="#F0F0F0").grid(row=7, column=0, sticky="w", **pad)
-        tk.Label(self, textvariable=self.result_payment, bg="#F0F0F0", font=("Segoe UI", 11, "bold")).grid(row=7, column=1, sticky="w", **pad)
-        tk.Label(self, text="Общая сумма выплат:", bg="#F0F0F0").grid(row=8, column=0, sticky="w", **pad)
-        tk.Label(self, textvariable=self.result_total, bg="#F0F0F0", font=("Segoe UI", 11, "bold")).grid(row=8, column=1, sticky="w", **pad)
-        tk.Label(self, text="Переплата:", bg="#F0F0F0").grid(row=9, column=0, sticky="w", **pad)
-        tk.Label(self, textvariable=self.result_overpay, bg="#F0F0F0", font=("Segoe UI", 11, "bold")).grid(row=9, column=1, sticky="w", **pad)
+        tk.Label(self, text="Результаты:", font=("Segoe UI", 12, "bold"), bg="#FFFFFF").grid(row=6, column=0, columnspan=2, sticky="w", **pad)
+        tk.Label(self, text="Ежемесячный платёж:", bg="#FFFFFF").grid(row=7, column=0, sticky="w", **pad)
+        tk.Label(self, textvariable=self.result_payment, bg="#FFFFFF", font=("Segoe UI", 11, "bold")).grid(row=7, column=1, sticky="w", **pad)
+        tk.Label(self, text="Общая сумма выплат:", bg="#FFFFFF").grid(row=8, column=0, sticky="w", **pad)
+        tk.Label(self, textvariable=self.result_total, bg="#FFFFFF", font=("Segoe UI", 11, "bold")).grid(row=8, column=1, sticky="w", **pad)
+        tk.Label(self, text="Переплата:", bg="#FFFFFF").grid(row=9, column=0, sticky="w", **pad)
+        tk.Label(self, textvariable=self.result_overpay, bg="#FFFFFF", font=("Segoe UI", 11, "bold")).grid(row=9, column=1, sticky="w", **pad)
 
     def parse_inputs(self) -> tuple[float, int, float] | None:
         raw_amount = self.amount_var.get().strip().replace(",", ".")
