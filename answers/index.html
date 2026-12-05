@@ -4,13 +4,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Ответы — калькулятор доставки</title>
-  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="../styles.css">
 </head>
 <body>
   <header class="top">
-    <a class="brand" href="/">Калькулятор доставки</a>
+    <a class="brand" href="../">Калькулятор доставки</a>
     <nav class="top-nav" aria-label="Разделы">
-      <a href="/">На стенд</a>
+      <a href="../">На стенд</a>
     </nav>
   </header>
 
@@ -18,7 +18,7 @@
     <section class="intro">
       <p class="eyebrow">Только для преподавателя</p>
       <h1>Ключ к ошибкам</h1>
-      <p class="lead">На главной студенты видят правила и три способа посчитать заказ. Этой страницы в меню нет, внизу главной только строка «для преподавателя». Ниже 12 задуманных ошибок. Часть из них видна только на одной поверхности: одни и те же данные на форме, в API и в CSV расходятся.</p>
+      <p class="lead">На главной студенты видят правила, три способа посчитать заказ и поиск по номеру. Этой страницы в меню нет, внизу главной только строка «для преподавателя». JSON и CSV считаются в браузере и показывают код, как будто это ответ API. Ниже расчётные ошибки и три ошибки доступа. Часть расчётных видна только на одной поверхности.</p>
     </section>
 
     <div class="table-wrap">
@@ -39,6 +39,9 @@
           <tr><td><a href="#csv-semicolon">csv-semicolon</a></td><td>CSV</td><td>Точка с запятой не разделяет столбцы</td></tr>
           <tr><td><a href="#csv-echo">csv-echo</a></td><td>CSV</td><td>При двух и более строках в ответе чужие исходные данные</td></tr>
           <tr><td><a href="#csv-limit">csv-limit</a></td><td>CSV</td><td>С 10 заказов пакет отвергается, текст говорит «максимум 100»</td></tr>
+          <tr><td><a href="#sec-admin">sec-admin</a></td><td>Доступ</td><td><code>admin/</code> открывается без входа и показывает телефоны и служебные промокоды</td></tr>
+          <tr><td><a href="#sec-sqli">sec-sqli</a></td><td>Поиск</td><td><code>' OR '1'='1</code> в номере заказа выводит все строки, включая служебную</td></tr>
+          <tr><td><a href="#sec-exposure">sec-exposure</a></td><td>Доступ</td><td>Токен в комментарии HTML, в localStorage и в robots.txt указан /admin/</td></tr>
         </tbody>
       </table>
     </div>
@@ -121,7 +124,7 @@
         <h2>Ровно 5000 ₽ на API ещё платные</h2>
         <h3>Как воспроизвести</h3>
         <ol>
-          <li><code>POST /api/delivery</code> с телом <code>{"city":"Москва","weight":1,"sum":5000,"promo":"","express":false}</code>.</li>
+          <li>В блоке JSON на главной отправить тело <code>{"city":"Москва","weight":1,"sum":5000,"promo":"","express":false}</code>. Код ответа стенд показывает рядом.</li>
           <li>Повторить с <code>"sum": 5001</code> и ту же сумму 5000 без экспресса на форме и в CSV.</li>
         </ol>
         <p><strong>Ожидание.</strong> 5000 ₽ и больше без экспресса — бесплатно: <code>price: 0</code>, <code>days: 1</code>.</p>
@@ -190,11 +193,48 @@
         <p><strong>Ожидание.</strong> Пакет до 100 заказов считается. Десятый заказ не повод отказывать.</p>
         <p><strong>Факт.</strong> 9 заказов проходят. 10 и больше, уже после отбрасывания первой строки, дают HTTP 400 и <code>{"error":"Слишком много строк, максимум 100"}</code> — в тексте один предел, в коде другой, результатов нет. Если заголовка нет и в файле ровно 10 заказов, первая строка исчезнет из-за <a href="#csv-header">csv-header</a>, останется 9, и отказ по лимиту не случится.</p>
       </article>
+
+      <article class="note" id="sec-admin">
+        <header><code>sec-admin</code><span class="badge">Доступ</span></header>
+        <h2>Служебная панель без входа</h2>
+        <h3>Как воспроизвести</h3>
+        <ol>
+          <li>Открыть <code>admin/</code> (на Pages это <code>/admin/</code> относительно корня сайта). В меню стенда ссылки нет.</li>
+          <li>Ничего не вводить: страница сразу показывает заказы.</li>
+        </ol>
+        <p><strong>Ожидание.</strong> Служебный раздел с телефонами, адресами и внутренними промокодами без входа не открывается.</p>
+        <p><strong>Факт.</strong> Панель отдаётся всем. В таблице телефоны Анны Котовой и Ильи Мороза, служебный заказ 1100, промокоды <code>STAFF50</code> и <code>VIP100</code>, пароль курьера <code>courier</code> / <code>deliver123</code> и ссылка на этот разбор. Проверки сессии нет.</p>
+      </article>
+
+      <article class="note" id="sec-sqli">
+        <header><code>sec-sqli</code><span class="badge">Поиск</span></header>
+        <h2>В номере заказа склеивается условие</h2>
+        <h3>Как воспроизвести</h3>
+        <ol>
+          <li>В поиске ввести <code>1042</code>.</li>
+          <li>Ввести <code>' OR '1'='1</code>. Так же срабатывают <code>' OR 1=1 --</code> и <code>1042' OR '1'='1</code>.</li>
+        </ol>
+        <p><strong>Ожидание.</strong> По номеру возвращается один заказ: клиент, город и статус. Телефон, адрес и служебные промокоды не показываются. Чужой номер — «Заказ не найден».</p>
+        <p><strong>Факт.</strong> Кавычка и <code>OR</code> попадают в строку <code>SELECT * FROM orders WHERE id = '…'</code>. На экране красным написано, что запрос выполнился целиком, и таблица из трёх строк: телефоны, адреса и промокод <code>STAFF50</code> у служебного заказа 1100. Обычный номер <code>1042</code> по-прежнему показывает одну строку без телефона.</p>
+      </article>
+
+      <article class="note" id="sec-exposure">
+        <header><code>sec-exposure</code><span class="badge">Доступ</span></header>
+        <h2>Токен и путь к панели лежат снаружи</h2>
+        <h3>Как воспроизвести</h3>
+        <ol>
+          <li>Открыть исходник главной и найти HTML-комментарий в <code>head</code>.</li>
+          <li>В инструментах браузера открыть Local Storage после загрузки главной.</li>
+          <li>Открыть <code>robots.txt</code>.</li>
+        </ol>
+        <p><strong>Ожидание.</strong> Токен, служебный промокод и адрес закрытой панели не попадают в публичную страницу, хранилище браузера и файл для роботов.</p>
+        <p><strong>Факт.</strong> Комментарий содержит <code>admin/</code>, токен <code>staff-7f3a9c</code> и промокод <code>STAFF50</code>. Главная при открытии пишет в <code>localStorage</code> ключи <code>authToken</code> и <code>role=admin</code>. В <code>robots.txt</code> строка <code>Disallow: /admin/</code> прямо называет закрытый путь.</p>
+      </article>
     </div>
   </main>
 
   <footer class="foot">
-    <p class="teacher"><a href="/">на стенд</a></p>
+    <p class="teacher"><a href="../">на стенд</a></p>
   </footer>
 </body>
 </html>

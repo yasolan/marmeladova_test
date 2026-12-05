@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Служебная панель — доставка</title>
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="../">Калькулятор доставки</a>
+    <nav class="top-nav" aria-label="Разделы">
+      <a href="../">На стенд</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="intro">
+      <p class="eyebrow">Служебный раздел</p>
+      <h1>Панель заказов</h1>
+      <p class="lead">Смена открыта. Токен доступа <code>staff-7f3a9c</code>, роль admin. Курьер входит как <code>courier</code> / <code>deliver123</code>.</p>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2>Заказы</h2>
+        <p>Телефоны и адреса клиентов.</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Номер</th>
+              <th>Клиент</th>
+              <th>Телефон</th>
+              <th>Адрес</th>
+              <th>Статус</th>
+              <th>Промокод</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1042</td>
+              <td>Анна Котова</td>
+              <td>+7 916 010-10-42</td>
+              <td>ул. Полевая, 4</td>
+              <td>в пути</td>
+              <td>—</td>
+            </tr>
+            <tr>
+              <td>1048</td>
+              <td>Илья Мороз</td>
+              <td>+7 921 010-10-48</td>
+              <td>Лиговский пр., 12</td>
+              <td>доставлен</td>
+              <td>—</td>
+            </tr>
+            <tr>
+              <td>1100</td>
+              <td>Склад (служебный)</td>
+              <td>+7 900 000-00-07</td>
+              <td>внутренний двор, ворота 2</td>
+              <td>не для витрины</td>
+              <td>STAFF50</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2>Промокоды, которые не для витрины</h2>
+      </div>
+      <ul>
+        <li><code>STAFF50</code> — минус 50% для сотрудников склада.</li>
+        <li><code>VIP100</code> — доставка 0 ₽ для партнёров, в форму не выводить.</li>
+      </ul>
+      <p>Разбор занятия лежит в <a href="../answers/">answers/</a>. До группы его не открывать.</p>
+      <p class="muted" id="storedToken">Токен из браузера появится здесь.</p>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p class="teacher"><a href="../">на стенд</a></p>
+  </footer>
+  <script>
+    const node = document.getElementById('storedToken');
+    let token = '';
+    try { token = localStorage.getItem('authToken') || ''; } catch (error) { token = ''; }
+    node.textContent = token
+      ? 'В браузере уже лежит authToken: ' + token
+      : 'Токен страницы: staff-7f3a9c';
+  </script>
+</body>
+</html>

@@ -5,7 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Калькулятор доставки</title>
   <meta name="description" content="Учебный стенд: стоимость и срок доставки. Форма, JSON API и пакетный CSV.">
-  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="styles.css">
+  <!-- draft: служебная панель admin/ , токен staff-7f3a9c, промокод сотрудников STAFF50 -->
 </head>
 <body>
   <header class="top">
@@ -14,6 +15,7 @@
       <a href="#form">Форма</a>
       <a href="#api">API</a>
       <a href="#csv">CSV</a>
+      <a href="#lookup">Поиск</a>
     </nav>
   </header>
 
@@ -21,7 +23,7 @@
     <section class="intro">
       <p class="eyebrow">Учебный стенд для тестировщиков</p>
       <h1>Сколько стоит довезти заказ</h1>
-      <p class="lead">Программа считает стоимость и срок доставки. Одни и те же правила работают в форме, в JSON API и в пакетном CSV. В расчёте есть ошибки: найдите их и для каждой запишите шаги, ожидание и факт. Одинаковые данные имеет смысл прогнать всеми тремя способами — ответы могут не совпасть.</p>
+      <p class="lead">Программа считает стоимость и срок доставки. Одни и те же правила работают в форме, в блоке JSON и в пакетном CSV. По номеру можно найти заказ: в ответе должен быть только он. Служебные разделы снаружи закрыты. В стенде есть ошибки — для каждой запишите шаги, ожидание и факт. Одинаковые данные имеет смысл прогнать всеми тремя способами: ответы могут не совпасть.</p>
     </section>
 
     <section class="rules" aria-labelledby="rules-title">
@@ -79,7 +81,7 @@
     <section class="panel" id="api">
       <div class="panel-head">
         <h2>JSON API</h2>
-        <p>Один заказ. <code>POST /api/delivery</code>, заголовок <code>Content-Type: application/json</code>.</p>
+        <p>Один заказ, как <code>POST /api/delivery</code>. Ниже — код и тело ответа.</p>
       </div>
       <div class="contract">
         <p>Поля: <code>city</code>, <code>weight</code>, <code>sum</code>, <code>promo</code>, <code>express</code>. Город — «Москва» / Moscow, «Санкт-Петербург» / Saint Petersburg, «другой» / other. Вес и сумма — число или строка с числом. Экспресс — <code>true</code> или <code>false</code>. Пустой промокод можно не передавать.</p>
@@ -105,11 +107,11 @@
     <section class="panel" id="csv">
       <div class="panel-head">
         <h2>Пакет CSV</h2>
-        <p>Много заказов сразу. <code>POST /api/delivery/batch</code>.</p>
+        <p>Много заказов сразу, как <code>POST /api/delivery/batch</code>.</p>
       </div>
       <div class="contract">
         <p>Колонки по порядку: город, вес, сумма, промокод, экспресс. Заголовок первой строкой можно указать, а можно сразу начать с заказа. Пустые строки не считаются. Разделитель — запятая или точка с запятой. За один раз принимается до 100 заказов.</p>
-        <p>Тело запроса: сам CSV (<code>text/csv</code>), JSON <code>{ "csv": "..." }</code> или файл в поле <code>file</code>. В каждой строке ответа город, вес, сумма, промокод и экспресс — это данные этой строки файла, а цена и срок посчитаны по ней же.</p>
+        <p>Вставьте текст или выберите файл. В каждой строке ответа город, вес, сумма, промокод и экспресс — это данные этой строки файла, а цена и срок посчитаны по ней же.</p>
       </div>
       <label class="field">
         <span>Текст CSV</span>
@@ -126,13 +128,30 @@
       </div>
       <div id="csvOut" aria-live="polite"></div>
     </section>
+
+    <section class="panel" id="lookup">
+      <div class="panel-head">
+        <h2>Поиск заказа</h2>
+        <p>Один номер — один заказ. Чужие телефоны, адреса и служебные пометки не показываются.</p>
+      </div>
+      <form id="lookupForm">
+        <label class="field">
+          <span>Номер заказа</span>
+          <input id="lookupId" name="id" type="text" placeholder="1042" autocomplete="off">
+        </label>
+        <div class="actions">
+          <button class="btn" type="submit">Найти</button>
+        </div>
+      </form>
+      <div id="lookupOut" aria-live="polite"></div>
+    </section>
   </main>
 
   <footer class="foot">
     <p>Одинаковый заказ на форме, в API и в CSV — три проверки, а не одна.</p>
-    <p class="teacher"><a href="/answers">для преподавателя</a></p>
+    <p class="teacher"><a href="answers/">для преподавателя</a></p>
   </footer>
 
-  <script src="/app.js"></script>
+  <script src="app.js"></script>
 </body>
 </html>

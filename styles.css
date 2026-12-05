@@ -182,6 +182,14 @@ input:focus, select:focus, textarea:focus {
   line-height: 1;
 }
 .ticket-error { margin: 0; color: var(--bad); font-weight: 700; }
+.leak {
+  margin: 14px 0;
+  padding: 12px 14px;
+  background: var(--bad-bg);
+  border: 1px solid #f0c8c4;
+  border-radius: 12px;
+  font-weight: 650;
+}
 .file { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 10px; max-width: 100%; }
 .file input { width: auto; max-width: 100%; }
 .file-hint { flex: 1 1 16rem; min-width: 0; color: var(--muted); font-size: 14px; }

@@ -1,8 +1,0 @@
-{
-  "name": "delivery-calculator",
-  "private": true,
-  "description": "Учебный калькулятор доставки: форма, JSON API и пакетный CSV.",
-  "scripts": {
-    "start": "node server.js"
-  }
-}
