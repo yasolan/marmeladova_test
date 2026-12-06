@@ -286,6 +286,7 @@ class AppointmentCases(AppointmentTestCase):
             ("", "Укажите ФИО пациента."),
             ("   ", "Укажите ФИО пациента."),
             ("А" * 61, "ФИО пациента не длиннее 60 символов."),
+            (123, "Укажите ФИО пациента."),
         )
         for full_name, message in cases:
             self.assert_rejected(message, full_name=full_name)
@@ -352,6 +353,12 @@ class AppointmentCases(AppointmentTestCase):
         with self.assertRaises(AppointmentError) as bad:
             parse_when("7.12.2026 09:00")
         self.assertEqual(str(bad.exception), "Дата и время приёма в формате ДД.ММ.ГГГГ ЧЧ:ММ.")
+        with self.assertRaises(AppointmentError) as missing_day:
+            parse_when("32.13.2026 10:00")
+        self.assertEqual(
+            str(missing_day.exception),
+            "Дата и время приёма в формате ДД.ММ.ГГГГ ЧЧ:ММ.",
+        )
         self.assert_rejected("Дата и время приёма в формате даты.", when="07.12.2026 10:00")
 
     def test_tc16_invalid_ticket_and_clash(self):
